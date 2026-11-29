@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cfu5qwmv5und0"]
+
+[ext_resource type="PackedScene" uid="uid://du2q8tgdwflfe" path="res://entities/belt_2.tscn" id="1_0fn2h"]
+[ext_resource type="Script" uid="uid://dqxhe5odww864" path="res://entities/ConveyorArea3D.gd" id="1_huksy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1.4196777, 0.4822998, 6.80249)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(1.6904297, 0.58740234, 6.7940674)
+
+[node name="Node3D" type="Node3D" unique_id=217552687]
+
+[node name="belt2" parent="." unique_id=1623507425 instance=ExtResource("1_0fn2h")]
+
+[node name="ConveyorArea3D" type="Area3D" parent="." unique_id=835394862]
+script = ExtResource("1_huksy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ConveyorArea3D" unique_id=51486213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028930664, 1.0284605, -3.185972)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1201430223]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1511127637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.072753906, 0.7710954, -3.1608276)
+shape = SubResource("BoxShape3D_yf5fn")
+debug_color = Color(0.7783123, 0.13543028, 0.99999994, 0.41960785)

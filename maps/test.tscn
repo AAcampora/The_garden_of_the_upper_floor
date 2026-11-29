@@ -3,7 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://bfo12qbtfyni4" path="res://assets/textures/bathmat_bathMat.png" id="1_cncnj"]
 [ext_resource type="Script" uid="uid://dgj3jkbdrfw7g" path="res://maps/movement.gd" id="1_gyc4i"]
 [ext_resource type="PackedScene" uid="uid://doqe4svdffpv0" path="res://entities/box_test.tscn" id="4_b6wm1"]
+[ext_resource type="Script" uid="uid://c7mol602nqaim" path="res://entities/movableItem.gd" id="5_3xxt0"]
 [ext_resource type="Script" uid="uid://kbpcwfsd0we5" path="res://maps/PickupLogic.gd" id="5_p348t"]
+[ext_resource type="PackedScene" uid="uid://cfu5qwmv5und0" path="res://entities/ConveyorArea3d.tscn" id="6_p348t"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 size = Vector2(10, 10)
@@ -37,7 +39,7 @@ script = ExtResource("1_gyc4i")
 [node name="mesh" type="Node3D" parent="Player" unique_id=861342164]
 
 [node name="Hand" type="Node3D" parent="Player/mesh" unique_id=653085104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1641532e-10, 0.5570073, -1.9536066)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1641532e-10, 1.1150377, -1.9536066)
 script = ExtResource("5_p348t")
 
 [node name="RayCast3D" type="RayCast3D" parent="Player/mesh/Hand" unique_id=245974001]
@@ -61,4 +63,9 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 9.437723, 0)
 
 [node name="boxTest" parent="." unique_id=1218159921 instance=ExtResource("4_b6wm1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.196499)
+transform = Transform3D(0.99999976, 0.00071219495, 0, -0.00071219495, 0.99999976, 0, 0, 0, 1, -2.9940953, 1.094328, -7.3807535)
+continuous_cd = true
+script = ExtResource("5_3xxt0")
+
+[node name="Node3D" parent="." unique_id=217552687 instance=ExtResource("6_p348t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.240953, -0.007963061, -1.4944232)

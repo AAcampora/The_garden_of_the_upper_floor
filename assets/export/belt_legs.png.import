@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brd3vg5yldldq"
-path.s3tc="res://.godot/imported/boxTest_boxTest_exported.png-aeb546023481728c55eb0a3fd17bb2b7.s3tc.ctex"
+uid="uid://urgwkym3dl64"
+path.s3tc="res://.godot/imported/belt_legs.png-de47eabadf04e46f624a3ef41cbbd38f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "cb39fb1dc91d4801d132e08cadb8a159"
+"md5": "de486551ac2d449b0927517603551ff6"
 }
 
 [deps]
 
-source_file="res://assets/export/boxTest_boxTest_exported.png"
-dest_files=["res://.godot/imported/boxTest_boxTest_exported.png-aeb546023481728c55eb0a3fd17bb2b7.s3tc.ctex"]
+source_file="res://assets/export/belt_legs.png"
+dest_files=["res://.godot/imported/belt_legs.png-de47eabadf04e46f624a3ef41cbbd38f.s3tc.ctex"]
 
 [params]
 

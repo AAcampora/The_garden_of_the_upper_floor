@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://du2q8tgdwflfe"]
+
+[ext_resource type="PackedScene" uid="uid://wn5ewgg322js" path="res://assets/export/belt.glb" id="1_a7283"]
+[ext_resource type="Texture2D" uid="uid://urgwkym3dl64" path="res://assets/export/belt_legs.png" id="2_taoul"]
+[ext_resource type="Shader" uid="uid://xs0tq8ti0f7h" path="res://Belt.tres" id="3_taoul"]
+[ext_resource type="Texture2D" uid="uid://8138kpo380tl" path="res://assets/textures/belt_belt.png" id="4_rifkj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rifkj"]
+albedo_texture = ExtResource("2_taoul")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rifkj"]
+render_priority = 0
+shader = ExtResource("3_taoul")
+shader_parameter/beltSpeed = 0.175
+shader_parameter/Texture2DParameter = ExtResource("4_rifkj")
+
+[node name="belt2" unique_id=1623507425 instance=ExtResource("1_a7283")]
+
+[node name="belt" parent="." index="0" unique_id=1012618712]
+surface_material_override/0 = SubResource("StandardMaterial3D_rifkj")
+surface_material_override/1 = SubResource("ShaderMaterial_rifkj")

@@ -1,0 +1,49 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dqfhdtdo4dtop"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_16fy7"]
+source = 5
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_egegp"]
+parameter_name = "Texture2DParameter"
+texture_type = 1
+texture_repeat = 1
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_5ywkt"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_wxhqa"]
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_ty8ql"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_5hcxe"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_nwl71"]
+default_input_values = [0, 0.0, 1, 0.27]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_sylod"]
+parameter_name = "beltSpeed"
+
+[resource]
+preview_params/Texture2DParameter = "Resource(\"uid://8138kpo380tl\", \"res://assets/textures/belt_belt.png\")"
+preview_params/beltSpeed = "0.5"
+nodes/vertex/0/position = Vector2(213.33333, 160)
+nodes/fragment/0/position = Vector2(986.6667, 253.33333)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_16fy7")
+nodes/fragment/2/position = Vector2(613.3333, 226.66667)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture2DParameter_egegp")
+nodes/fragment/3/position = Vector2(-520, 626.6667)
+nodes/fragment/4/node = SubResource("VisualShaderNodeInput_5ywkt")
+nodes/fragment/4/position = Vector2(-573.3333, 133.33333)
+nodes/fragment/5/node = SubResource("VisualShaderNodeVectorOp_wxhqa")
+nodes/fragment/5/position = Vector2(320, 200)
+nodes/fragment/6/node = SubResource("VisualShaderNodeVectorCompose_ty8ql")
+nodes/fragment/6/position = Vector2(66.666664, 253.33333)
+nodes/fragment/7/node = SubResource("VisualShaderNodeInput_5hcxe")
+nodes/fragment/7/position = Vector2(-573.3333, 280)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatOp_nwl71")
+nodes/fragment/8/position = Vector2(-160, 253.33333)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFloatParameter_sylod")
+nodes/fragment/9/position = Vector2(-573.3333, 400)
+nodes/fragment/connections = PackedInt32Array(3, 0, 2, 2, 5, 0, 2, 0, 6, 0, 5, 1, 8, 0, 6, 0, 9, 0, 8, 1, 2, 0, 0, 0)
