@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://6fecw7i8e75p"]
+
+[ext_resource type="Script" uid="uid://cyrk4la3owpb6" path="res://minigames/AssemblyStation.gd" id="1_rqcos"]
+[ext_resource type="Resource" uid="uid://n3p20jlmm25m" path="res://assets/recipes/tongs.tres" id="2_rqcos"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(8.44104, 0.328125, 3.512207)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(0.22800767, 0.1681198, 0.124701075, 1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_vcbyq"]
+data = PackedVector3Array(-4.2205, 0.16409999, 1.7560999, 4.2205, 0.16409999, 1.7560999, -4.2205, -0.16409999, 1.7560999, 4.2205, 0.16409999, 1.7560999, 4.2205, -0.16409999, 1.7560999, -4.2205, -0.16409999, 1.7560999, 4.2205, 0.16409999, -1.7560999, -4.2205, 0.16409999, -1.7560999, 4.2205, -0.16409999, -1.7560999, -4.2205, 0.16409999, -1.7560999, -4.2205, -0.16409999, -1.7560999, 4.2205, -0.16409999, -1.7560999, 4.2205, 0.16409999, 1.7560999, 4.2205, 0.16409999, -1.7560999, 4.2205, -0.16409999, 1.7560999, 4.2205, 0.16409999, -1.7560999, 4.2205, -0.16409999, -1.7560999, 4.2205, -0.16409999, 1.7560999, -4.2205, 0.16409999, -1.7560999, -4.2205, 0.16409999, 1.7560999, -4.2205, -0.16409999, -1.7560999, -4.2205, 0.16409999, 1.7560999, -4.2205, -0.16409999, 1.7560999, -4.2205, -0.16409999, -1.7560999, 4.2205, 0.16409999, 1.7560999, -4.2205, 0.16409999, 1.7560999, 4.2205, 0.16409999, -1.7560999, -4.2205, 0.16409999, 1.7560999, -4.2205, 0.16409999, -1.7560999, 4.2205, 0.16409999, -1.7560999, -4.2205, -0.16409999, 1.7560999, 4.2205, -0.16409999, 1.7560999, -4.2205, -0.16409999, -1.7560999, 4.2205, -0.16409999, 1.7560999, 4.2205, -0.16409999, -1.7560999, -4.2205, -0.16409999, -1.7560999)
+
+[node name="Node3D" type="Node3D" unique_id=13766805]
+script = ExtResource("1_rqcos")
+recipe = ExtResource("2_rqcos")
+spawn_size = Vector2(2.02, 2)
+min_part_spacing = 0.705
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1767242306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.829796)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=702229257]
+transform = Transform3D(1, 0, 0, 0, 0.2604589, 0.965485, 0, -0.965485, 0.2604589, -0.6318928, 3.793325, 2.3633647)
+
+[node name="Parts" type="Node3D" parent="." unique_id=1795349941]
+
+[node name="GhostAnchor" type="Marker3D" parent="." unique_id=591799649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6507491, 1.1719875)
+
+[node name="SpawnArea" type="Marker3D" parent="." unique_id=971854490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5833688, 1.3362923)
+
+[node name="table" type="MeshInstance3D" parent="." unique_id=1715914176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72772217, 0.3359375, 1.2561035)
+mesh = SubResource("BoxMesh_g4v7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_yf5fn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="table" unique_id=1159300189]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="table/StaticBody3D" unique_id=161713620]
+shape = SubResource("ConcavePolygonShape3D_vcbyq")

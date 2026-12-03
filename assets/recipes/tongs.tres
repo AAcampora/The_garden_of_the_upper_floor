@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="AssemblyRecipe" format=3 uid="uid://n3p20jlmm25m"]
+
+[ext_resource type="Script" uid="uid://x4ottrurce5f" path="res://scripts/resources/AssemblyRecipe.gd" id="1_bp64k"]
+[ext_resource type="Script" uid="uid://cknwnb0qmcgt8" path="res://scripts/resources/AssemblySlot.gd" id="2_1p67p"]
+[ext_resource type="Script" uid="uid://deq3qj6pqdyov" path="res://scripts/resources/Connection.gd" id="3_1p67p"]
+[ext_resource type="Script" uid="uid://dnyv3fipskkse" path="res://scripts/resources/SnapConnection.gd" id="3_87yim"]
+[ext_resource type="PackedScene" uid="uid://bcx6yypw2naop" path="res://assets/export/tongs.glb" id="4_s1f5t"]
+
+[sub_resource type="Resource" id="Resource_oggat"]
+script = ExtResource("3_1p67p")
+metadata/_custom_type_script = "uid://deq3qj6pqdyov"
+
+[sub_resource type="Resource" id="Resource_x0uru"]
+script = ExtResource("2_1p67p")
+part_name = &"rivet"
+final_transform = Transform3D(0.032592714, 0, 0, 0, 0.065110594, 0, 0, 0, 0.032592714, -1.1737028, -0.07422375, -0.1511781)
+ignore_rotation = true
+connection = SubResource("Resource_oggat")
+
+[sub_resource type="Resource" id="Resource_87yim"]
+script = ExtResource("3_87yim")
+
+[sub_resource type="Resource" id="Resource_sarkw"]
+script = ExtResource("2_1p67p")
+part_name = &"tongs_left"
+final_transform = Transform3D(1, 0, 0, 0, 0.6652743, 0, 0, 0, 0.17613962, 0, 0.00037002563, 0)
+ignore_rotation = null
+connection = SubResource("Resource_87yim")
+
+[sub_resource type="Resource" id="Resource_mtu5o"]
+script = ExtResource("3_87yim")
+
+[sub_resource type="Resource" id="Resource_fx8b8"]
+script = ExtResource("2_1p67p")
+part_name = &"tongs_right"
+final_transform = Transform3D(0.998031, 0, -0.011047868, 0, 0.6652743, 0, -0.06272221, 0, -0.17579283, 0, 0.00037002563, -0.37973005)
+ignore_rotation = null
+connection = SubResource("Resource_mtu5o")
+
+[resource]
+script = ExtResource("1_bp64k")
+recipe_id = &"tongs"
+source_scene = ExtResource("4_s1f5t")
+slots = Array[ExtResource("2_1p67p")]([SubResource("Resource_x0uru"), SubResource("Resource_sarkw"), SubResource("Resource_fx8b8")])
