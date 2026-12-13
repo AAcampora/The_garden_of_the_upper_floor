@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://dbdrehfnpxsef"]
 
-[ext_resource type="Shader" uid="uid://bekuekrjqhr3x" path="res://minigames/sandMold.tres" id="1_dr7kv"]
+[ext_resource type="Shader" uid="uid://bekuekrjqhr3x" path="res://assets/shaders/sandMold.tres" id="1_dr7kv"]
 [ext_resource type="Script" uid="uid://dtxtsfebnhfek" path="res://minigames/PaintBrush.gd" id="1_ghe74"]
 [ext_resource type="Script" uid="uid://cnsn6k1lf568t" path="res://minigames/castingInit.gd" id="1_iq5nh"]
 [ext_resource type="Script" uid="uid://b6tvprplcs4fc" path="res://minigames/BrushCursor.gd" id="2_lfyq4"]
+[ext_resource type="Texture2D" uid="uid://c6ikudw4jgyc1" path="res://assets/stencils/tonge_stencil.jpg" id="2_pqp1d"]
+[ext_resource type="Shader" uid="uid://bs4c76xdsgot0" path="res://assets/shaders/Stencil.tres" id="6_0oam8"]
+[ext_resource type="Script" uid="uid://1qplsumh2v7d" path="res://minigames/StencilInit.gd" id="7_peo8v"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_xx3gh"]
 viewport_path = NodePath("SubViewportContainer/SubViewport")
@@ -14,8 +17,17 @@ shader = ExtResource("1_dr7kv")
 shader_parameter/mask = SubResource("ViewportTexture_xx3gh")
 shader_parameter/light_strenght = 8.0
 
-[node name="Node3D" type="Node3D" unique_id=1939225842]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_artmw"]
+shader = ExtResource("6_0oam8")
+shader_parameter/tint = Color(0.40013143, 0.45112655, 0.576653, 0.7137255)
+shader_parameter/edge_width = 4.55
+shader_parameter/darkness = 0.705
+
+[node name="Node3D" type="Node3D" unique_id=1939225842 node_paths=PackedStringArray("_stencil", "_player_drawing", "_paint_brush")]
 script = ExtResource("1_iq5nh")
+_stencil = NodePath("Stencil")
+_player_drawing = NodePath("SubViewportContainer/SubViewport")
+_paint_brush = NodePath("SubViewportContainer/SubViewport/PaintBrush")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=124602864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8305485)
@@ -31,6 +43,7 @@ stretch = true
 metadata/_edit_use_anchors_ = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1400420500]
+handle_input_locally = false
 msaa_2d = 2
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
@@ -49,3 +62,11 @@ mouse_filter = 2
 [node name="BrushCursor" type="Node2D" parent="." unique_id=1143408097 node_paths=PackedStringArray("brush")]
 script = ExtResource("2_lfyq4")
 brush = NodePath("../SubViewportContainer/SubViewport/PaintBrush")
+
+[node name="Stencil" type="Sprite2D" parent="." unique_id=2006838789 node_paths=PackedStringArray("_mask")]
+material = SubResource("ShaderMaterial_artmw")
+position = Vector2(576, 324.00003)
+scale = Vector2(2.25, 1.2656251)
+texture = ExtResource("2_pqp1d")
+script = ExtResource("7_peo8v")
+_mask = NodePath("../SubViewportContainer/SubViewport")

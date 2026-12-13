@@ -12,6 +12,8 @@ var brush_size: float = 14.0
 var _current_line: Line2D = null
 var _pressed: bool = false
 
+signal stroke_finished
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -28,6 +30,8 @@ func _input(event: InputEvent) -> void:
 				_current_line.antialiased = true
 				_lines.add_child(_current_line)
 				_current_line.add_point(event.position)
+			else: 
+				stroke_finished.emit()
 
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_set_brush_size(brush_size + SIZE_STEP)
